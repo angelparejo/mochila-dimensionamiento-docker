@@ -1,0 +1,17 @@
+{
+  "host": {
+    "ram_fisica_mb": 18432,
+    "reserva_sistema_mb": 2048
+  },
+  "imagen": "alpine:3.20",
+  "servicios": [
+    {"nombre": "gateway",        "memoria_mb": 2048, "criticidad": 90, "cpus": 0.50},
+    {"nombre": "auth",           "memoria_mb": 1024, "criticidad": 85, "cpus": 0.25},
+    {"nombre": "pagos",          "memoria_mb": 4096, "criticidad": 95, "cpus": 0.50},
+    {"nombre": "catalogo",       "memoria_mb": 3072, "criticidad": 60, "cpus": 0.25},
+    {"nombre": "busqueda",       "memoria_mb": 6144, "criticidad": 70, "cpus": 0.50},
+    {"nombre": "reportes",       "memoria_mb": 5120, "criticidad": 30, "cpus": 0.25},
+    {"nombre": "notificaciones", "memoria_mb": 1024, "criticidad": 40, "cpus": 0.25},
+    {"nombre": "cache",          "memoria_mb": 2048, "criticidad": 55, "cpus": 0.25}
+  ]
+}
