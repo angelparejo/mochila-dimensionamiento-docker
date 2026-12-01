@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupa 0/1 · Auditor de mochila</title>
+<style>
+  :root{--ink:#14213D;--muted:#5A6478;--bg:#F5F6F8;--card:#FFFFFF;--line:#E2E6EC;
+        --ok:#0E7C66;--okbg:#E3F4EF;--bad:#B4231A;--badbg:#FBE6E4;--warn:#8A5A00;--warnbg:#FFF2D6;--acc:#2F6FE0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:18px 32px;display:flex;align-items:center;gap:16px}
+  header h1{margin:0;font-size:24px;letter-spacing:.3px}
+  header p{margin:2px 0 0;font-size:14px;color:#C9D1DE}
+  header .equipo{margin-left:auto;text-align:right;font-size:13px;color:#C9D1DE}
+  .aviso{background:var(--warnbg);color:var(--warn);padding:10px 32px;font-size:14px;border-bottom:1px solid #F0DDB0}
+  main{max-width:1180px;margin:0 auto;padding:24px 32px 48px}
+  h2{font-size:18px;margin:28px 0 12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi .n{font-size:32px;font-weight:700}
+  .kpi .l{font-size:13px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .det{background:var(--okbg);color:var(--ok)}
+  .nodet{background:var(--badbg);color:var(--bad)}
+  .na{background:#EEF0F3;color:var(--muted)}
+  .sin{background:var(--warnbg);color:var(--warn)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  code,pre{font-family:Consolas,"Courier New",monospace;font-size:13px}
+  pre{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;overflow-x:auto;margin:0}
+  .muted{color:var(--muted);font-size:13px}
+  footer{max-width:1180px;margin:0 auto;padding:0 32px 32px;color:var(--muted);font-size:12px}
+  @media (max-width:800px){.kpis,.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <!-- Logo original: lupa con "0/1" -->
+  <svg width="52" height="52" viewBox="0 0 64 64" aria-label="Logo de Lupa 0/1" role="img">
+    <circle cx="27" cy="27" r="19" fill="#2F6FE0" stroke="#FFFFFF" stroke-width="4"/>
+    <text x="27" y="33" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#FFFFFF">0/1</text>
+    <line x1="41" y1="41" x2="58" y2="58" stroke="#F0A35E" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1>Lupa 0/1</h1>
+    <p>Agente de auditoría algorítmica · mochila 0/1 (PD y voraces)</p>
+  </div>
+  <div class="equipo">Equipo 6 · UNEG<br>Análisis y Diseño de Algoritmos</div>
+</header>
+<div class="aviso" id="aviso">Cargando resultados…</div>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <h2>Matriz de detección</h2>
+  <div class="card">
+    <table id="matriz"></table>
+    <p class="muted" id="matriz-nota"></p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h2>Hipótesis del ciclo</h2>
+      <div class="card"><table id="ciclo"></table></div>
+    </div>
+    <div>
+      <h2>Afirmaciones verificadas</h2>
+      <div class="card"><table id="afirmaciones"></table></div>
+    </div>
+  </div>
+
+  <h2>Reproducibilidad</h2>
+  <div class="card">
+    <table id="entorno"></table>
+    <p class="muted" style="margin-top:12px">Comando único:</p>
+    <pre id="comando"></pre>
+  </div>
+</main>
+<footer>Lupa 0/1 es un nombre ficticio creado para el proyecto integrador. Los veredictos provienen de validadores deterministas; la decisión final es del equipo.</footer>
+
+<script>
+// Lee experiments/resultados/panel.json, que genera el agente (python -m agent auditar).
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const ORIG = o => String(o||"").startsWith("ia:") ? "IA (" + String(o).slice(3).split(" (")[0] + ")" : o;
+const TAG = {"verdadero positivo":"det","verdadero negativo":"det","falso positivo":"nodet","falso negativo":"nodet"};
+
+function pintar(d){
+  $("aviso").textContent = "Corrida " + d.run_id + " · " + d.fecha + " · " + d.iteraciones + " iteraciones · parada: " + d.parada;
+  const mut = d.filas.filter(f => f.tipo === "mutante");
+  const det = mut.filter(f => f.detectores > 0).length;
+  const fp = d.filas.filter(f => f.tipo !== "mutante" && f.detectores > 0).length;
+  const ref = d.afirmaciones.filter(a => a.estado === "refutada").length;
+  $("kpis").innerHTML = [
+    [det + " / " + mut.length, "mutantes detectados"],
+    [fp, "falsos positivos sobre programas correctos"],
+    [d.hipotesis.length + " (+" + d.rechazadas.length + " descartadas)", "hipótesis válidas"],
+    [ref + " / " + d.afirmaciones.length, "afirmaciones refutadas"]
+  ].map(([n,l]) => '<div class="kpi"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>').join("");
+
+  $("matriz").innerHTML = "<tr><th>Objetivo</th><th>Tipo</th><th>Descripción</th><th>Detectado por</th><th>Clasificación</th></tr>" +
+    d.filas.map(f => "<tr><td><b>"+esc(f.id)+"</b></td><td>"+esc(f.tipo)+"</td><td>"+esc(f.desc)+"</td><td><code>"+
+      (f.por.length ? f.por.slice(0,4).map(esc).join(", ") + (f.por.length>4 ? " … (+"+(f.por.length-4)+")" : "") : "—")+"</code></td><td><span class='tag "+(TAG[f.clasificacion]||"na")+"'>"+
+      esc(f.clasificacion)+" ("+f.detectores+")</span></td></tr>").join("");
+  $("matriz-nota").textContent = "Semilla " + d.semilla + ". La matriz completa por hipótesis (instancias rechazadas / probadas) está en experiments/resultados/deteccion/matriz.md.";
+
+  $("ciclo").innerHTML = "<tr><th>Hipótesis</th><th>Origen</th></tr>" +
+    d.hipotesis.map(h => "<tr><td><code>"+esc(h.id)+"</code><div class='muted'>"+esc(h.enunciado)+"</div></td><td>"+esc(ORIG(h.origen))+"</td></tr>").join("") +
+    d.rechazadas.map(r => "<tr><td><code>"+esc(r.id)+"</code><div class='muted'>"+esc(r.motivo)+"</div></td><td><span class='tag nodet'>descartada</span></td></tr>").join("");
+
+  const T = {refutada:["nodet","Refutada"], no_refutada:["det","No refutada"], sin_evidencia:["sin","Sin evidencia"]};
+  $("afirmaciones").innerHTML = "<tr><th>Afirmación</th><th>Veredicto</th><th>Evidencia</th></tr>" +
+    d.afirmaciones.map(a => {
+      const [c,t] = T[a.estado] || ["na", a.estado];
+      const ev = a.contraejemplo ? "w="+JSON.stringify(a.contraejemplo.w)+" v="+JSON.stringify(a.contraejemplo.v)+" W="+a.contraejemplo.W
+                                 : (a.cumplen ? a.cumplen+" instancias cumplen la condición" : "ninguna instancia cumple / sin condición ejecutable");
+      return "<tr><td><code>"+esc(a.id)+"</code><div class='muted'>"+esc(a.texto)+" · "+esc(ORIG(a.origen))+"</div></td><td><span class='tag "+c+"'>"+t+"</span></td><td><code>"+esc(ev)+"</code></td></tr>";
+    }).join("");
+
+  $("entorno").innerHTML = Object.entries(d.entorno).map(([k,v]) => "<tr><th>"+esc(k)+"</th><td>"+esc(v)+"</td></tr>").join("");
+  $("comando").textContent = d.comando;
+}
+
+fetch("resultados/panel.json", {cache:"no-store"})
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(pintar)
+  .catch(() => { $("aviso").textContent = "Aún no hay resultados: ejecuta  bash run_all.sh  (o docker compose up --build) y recarga."; });
+</script>
+</body>
+</html>
