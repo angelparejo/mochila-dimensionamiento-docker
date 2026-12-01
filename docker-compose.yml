@@ -1,0 +1,41 @@
+# Lupa 0/1 · Equipo 6 · dos servicios:
+#   auditor: corre el agente aislado (sin red) y escribe resultados.
+#   panel:   sirve la interfaz HTML en http://localhost:8080 (solo lectura).
+# Uso: docker compose up --build    (detener: Ctrl+C y luego docker compose down)
+
+services:
+  auditor:
+    build: .
+    image: lupa01-auditor
+    command: ["bash", "run_all.sh"]
+    network_mode: "none"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      - PYTEST_ADDOPTS=-p no:cacheprovider
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 2g
+    user: "1000:1000"
+    volumes:
+      - ./logs:/app/logs
+      - ./experiments/resultados:/app/experiments/resultados
+
+  panel:
+    image: lupa01-auditor
+    command: ["python", "-m", "http.server", "8080", "--directory", "/srv"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    user: "1000:1000"
+    volumes:
+      - ./panel/index.html:/srv/index.html:ro
+      - ./experiments/resultados:/srv/resultados:ro
+      - ./logs:/srv/logs:ro
+    depends_on:
+      auditor:
+        condition: service_completed_successfully
