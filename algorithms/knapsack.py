@@ -16,8 +16,9 @@ def _validar(w, v, W):
             raise ValueError("los valores deben ser enteros positivos")
 
 
-def mochila_pd(w, v, W):
-    """PD bottom-up con tabla (n+1) x (W+1) y reconstrucción por backtracking."""
+def mochila_pd_tabla(w, v, W):
+    """PD bottom-up con tabla (n+1) x (W+1) y reconstrucción por backtracking. Devuelve (V, S, dp).
+    La tabla se expone para que el validador V2 la certifique celda por celda."""
     _validar(w, v, W)
     n = len(w)
     dp = [[0] * (W + 1) for _ in range(n + 1)]
@@ -35,7 +36,13 @@ def mochila_pd(w, v, W):
             S.append(i - 1)
             c -= w[i - 1]
     S.sort()
-    return dp[n][W], S
+    return dp[n][W], S, dp
+
+
+def mochila_pd(w, v, W):
+    """PD bottom-up con tabla (n+1) x (W+1) y reconstrucción por backtracking."""
+    V, S, _ = mochila_pd_tabla(w, v, W)
+    return V, S
 
 
 def mochila_pd_una_fila(w, v, W):

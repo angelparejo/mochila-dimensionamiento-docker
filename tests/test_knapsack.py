@@ -5,8 +5,8 @@ import random
 import pytest
 from hypothesis import given, strategies as st
 
-from src.config import SEED
-from src.knapsack import (
+from algorithms.config import SEED
+from algorithms.knapsack import (
     ALGORITMOS, fuerza_bruta, mochila_pd, mochila_pd_una_fila,
     voraz_densidad, voraz_valor,
 )

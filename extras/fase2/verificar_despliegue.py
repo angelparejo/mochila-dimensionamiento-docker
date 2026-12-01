@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from fase2.dimensionar import CARPETA
+from extras.fase2.dimensionar import CARPETA
 
 
 def docker(*args):

@@ -8,9 +8,9 @@ import time
 import tracemalloc
 from pathlib import Path
 
-from src.config import CALENTAMIENTO, MODOS, REPETICIONES, SEED
-from src.generador import instancias_punto
-from src.knapsack import ALGORITMOS, mochila_pd, mochila_pd_una_fila
+from algorithms.config import CALENTAMIENTO, MODOS, REPETICIONES, SEED
+from algorithms.generador import instancias_punto
+from algorithms.knapsack import ALGORITMOS, mochila_pd, mochila_pd_una_fila
 
 RAIZ = Path(__file__).parent / "resultados"
 

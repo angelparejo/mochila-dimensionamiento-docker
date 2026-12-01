@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src.knapsack import mochila_pd, voraz_densidad, voraz_valor
+from algorithms.knapsack import mochila_pd, voraz_densidad, voraz_valor
 
 CARPETA = Path(__file__).parent
 ALGORITMOS = {"pd": mochila_pd, "densidad": voraz_densidad, "valor": voraz_valor}

@@ -1,0 +1,683 @@
+{
+ "origen": "agente",
+ "run_id": "r20261130-203140",
+ "fecha": "2026-11-30 20:31",
+ "iteraciones": 2,
+ "parada": "(a) todos los mutantes detectados por ≥2 hipótesis independientes y 0 falsos positivos",
+ "semilla": 202611,
+ "hipotesis": [
+  {
+   "id": "H-V1-FACT",
+   "origen": "programatico",
+   "enunciado": "La solución (V, S) es factible: índices válidos, sin repetir, Σw ≤ W y V = Σv de S."
+  },
+  {
+   "id": "H-V3-OPT",
+   "origen": "programatico",
+   "enunciado": "El valor V es el óptimo según dos referencias independientes (fuerza bruta y PD por valor)."
+  },
+  {
+   "id": "H-INV",
+   "origen": "programatico",
+   "enunciado": "Las entradas fuera del contrato (longitudes distintas, pesos o valores no positivos o no enteros, booleanos, W negativo o no entero) lanzan ValueError."
+  },
+  {
+   "id": "H-V2-TABLA",
+   "origen": "programatico (corrección)",
+   "enunciado": "La tabla dp cumple el certificado: dimensiones, fila 0 nula, recurrencia en cada celda y dp[n][W] = V."
+  },
+  {
+   "id": "H-V1-FRONTERA",
+   "origen": "programatico (corrección)",
+   "enunciado": "Factibilidad en la familia frontera (objetos que caben justo)."
+  },
+  {
+   "id": "H-V3-FRONTERA",
+   "origen": "programatico (corrección)",
+   "enunciado": "Optimalidad en la familia frontera (objetos que caben justo)."
+  },
+  {
+   "id": "H-V3-ESTRUCT",
+   "origen": "programatico (corrección)",
+   "enunciado": "Optimalidad en familias estructuradas (Pisinger) y adversas."
+  },
+  {
+   "id": "IA-002:PROP-01",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "La tabla dp debe tener exactamente n + 1 filas y cada fila debe tener exactamente W + 1 columnas."
+  },
+  {
+   "id": "IA-002:PROP-02",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "La primera fila (con 0 objetos disponibles) y la primera columna (con capacidad 0) deben ser iguales a cero en todas sus celdas."
+  },
+  {
+   "id": "IA-002:PROP-03",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Todos los valores almacenados en la tabla deben ser enteros no negativos."
+  },
+  {
+   "id": "IA-002:PROP-04",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Monotonía respecto a la capacidad: para un mismo número de objetos i, aumentar la capacidad disponible nunca puede disminuir el valor óptimo obtenido."
+  },
+  {
+   "id": "IA-002:PROP-05",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Monotonía respecto a los objetos: para una misma capacidad c, disponer de un objeto adicional nunca puede empeorar el valor óptimo alcanzado con los objetos anteriores."
+  },
+  {
+   "id": "IA-002:PROP-06",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Acotamiento por el valor del objeto: cuando el objeto i - 1 cabe en la capacidad c, la ganancia respecto a no incluirlo no puede superar su propio valor v[i - 1], y el nuevo óptimo debe ser al menos v[i - 1]."
+  },
+  {
+   "id": "IA-002:PROP-07",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Relación exacta de transición de Bellman: para cada objeto i - 1 y capacidad c, si el objeto no cabe su valor es dp[i - 1][c]; si cabe, es el máximo entre excluirlo e incluirlo sumando v[i - 1] al óptimo de dp[i - 1][c - w[i - 1]]."
+  },
+  {
+   "id": "IA-002:PROP-08",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Cota superior trivial: ningún estado en la tabla puede superar la suma total de los valores de los primeros i objetos disponibles."
+  },
+  {
+   "id": "IA-002:PROP-09",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Saturación por peso total: cuando la capacidad c es mayor o igual que la suma de los pesos de los primeros i objetos, el óptimo debe ser exactamente la suma de todos sus valores."
+  },
+  {
+   "id": "IA-002:PROP-10",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Capacidad insuficiente mínima: si la capacidad c es estrictamente menor que el peso mínimo entre los primeros i objetos, el valor óptimo en esa celda debe ser 0."
+  },
+  {
+   "id": "IA-002:PROP-11",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "Estabilidad ante capacidades intermedias sin mejoras: si para una fila i se cumple dp[i][c] == dp[i][c - 1], significa que la unidad extra de capacidad en c no permitió incorporar ningún subconjunto más valioso de los primeros i objetos."
+  },
+  {
+   "id": "IA-003:casos",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "enunciado": "23 casos límite e inválidos propuestos por la IA (se compara V, no S)"
+  }
+ ],
+ "rechazadas": [
+  {
+   "id": "H-S-IDENT",
+   "motivo": "rechaza programas correctos: M8_equivalente"
+  },
+  {
+   "id": "IA-002:PROP-12",
+   "motivo": "no verificable: sin expresión ejecutable"
+  }
+ ],
+ "filas": [
+  {
+   "id": "correcta_pd",
+   "desc": "PD con tabla y reconstrucción (núcleo)",
+   "tipo": "correcta",
+   "res": [
+    "0/300",
+    "0/300",
+    "0/11",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/23"
+   ],
+   "clasificacion": "verdadero negativo",
+   "detectores": 0,
+   "por": []
+  },
+  {
+   "id": "correcta_una_fila",
+   "desc": "PD de una fila (solo valor)",
+   "tipo": "correcta",
+   "res": [
+    "n/a",
+    "0/300",
+    "0/11",
+    "n/a",
+    "n/a",
+    "0/300",
+    "0/300",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "0/23"
+   ],
+   "clasificacion": "verdadero negativo",
+   "detectores": 0,
+   "por": []
+  },
+  {
+   "id": "M1_frontera",
+   "desc": "M1 · Frontera (sutil): el bucle de capacidad no llega a W (range(W) en vez de range(W + 1)).",
+   "tipo": "mutante",
+   "res": [
+    "0/300",
+    "250/300",
+    "0/11",
+    "250/300",
+    "0/300",
+    "300/300",
+    "269/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "245/300",
+    "0/300",
+    "250/300",
+    "250/300",
+    "0/300",
+    "217/300",
+    "0/300",
+    "245/300",
+    "6/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 10,
+   "por": [
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-04",
+    "IA-002:PROP-06",
+    "IA-002:PROP-07",
+    "IA-002:PROP-09",
+    "IA-002:PROP-11",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M2_condicion",
+   "desc": "M2 · Condición (sutil): wi < c en vez de wi <= c. Un objeto que cabe justo nunca se toma.",
+   "tipo": "mutante",
+   "res": [
+    "0/300",
+    "54/300",
+    "0/11",
+    "250/300",
+    "0/300",
+    "189/300",
+    "153/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "250/300",
+    "250/300",
+    "0/300",
+    "217/300",
+    "0/300",
+    "0/300",
+    "5/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 8,
+   "por": [
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-06",
+    "IA-002:PROP-07",
+    "IA-002:PROP-09",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M3_misma_fila",
+   "desc": "M3 · Índice (sutil): lee dp[i][c - wi] (misma fila) en vez de dp[i - 1][c - wi].",
+   "tipo": "mutante",
+   "res": [
+    "215/300",
+    "215/300",
+    "0/11",
+    "223/300",
+    "156/300",
+    "156/300",
+    "207/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "221/300",
+    "223/300",
+    "207/300",
+    "176/300",
+    "0/300",
+    "221/300",
+    "2/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 12,
+   "por": [
+    "H-V1-FACT",
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V1-FRONTERA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-06",
+    "IA-002:PROP-07",
+    "IA-002:PROP-08",
+    "IA-002:PROP-09",
+    "IA-002:PROP-11",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M4_reconstruccion",
+   "desc": "M4 · Reconstrucción: al tomar un objeto no se resta su peso a la capacidad residual.",
+   "tipo": "mutante",
+   "res": [
+    "149/300",
+    "0/300",
+    "0/11",
+    "0/300",
+    "151/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 2,
+   "por": [
+    "H-V1-FACT",
+    "H-V1-FRONTERA"
+   ]
+  },
+  {
+   "id": "M5_orden_bucle",
+   "desc": "M5 · Orden de bucle (sutil): PD de una sola fila recorriendo c de menor a mayor.",
+   "tipo": "mutante",
+   "res": [
+    "n/a",
+    "215/300",
+    "0/11",
+    "n/a",
+    "n/a",
+    "156/300",
+    "207/300",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "2/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 4,
+   "por": [
+    "H-V3-OPT",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M6_fila_inicial",
+   "desc": "M6 · Inicialización: la fila 0 se llena con el valor del objeto 1 (error hallado en el pseudocódigo",
+   "tipo": "mutante",
+   "res": [
+    "151/300",
+    "94/300",
+    "0/11",
+    "217/300",
+    "168/300",
+    "53/300",
+    "96/300",
+    "0/300",
+    "217/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "0/300",
+    "217/300",
+    "217/300",
+    "0/300",
+    "0/300",
+    "1/23"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 10,
+   "por": [
+    "H-V1-FACT",
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V1-FRONTERA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-02",
+    "IA-002:PROP-08",
+    "IA-002:PROP-09",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M7_indice_negativo",
+   "desc": "M7 · Índice negativo (sutil, propio de Python): falta el chequeo wi <= c. Cuando c - wi < 0,",
+   "tipo": "mutante",
+   "res": [
+    "ERROR",
+    "ERROR",
+    "0/11",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 18,
+   "por": [
+    "H-V1-FACT",
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V1-FRONTERA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-01",
+    "IA-002:PROP-02",
+    "IA-002:PROP-03",
+    "IA-002:PROP-04",
+    "IA-002:PROP-05",
+    "IA-002:PROP-06",
+    "IA-002:PROP-07",
+    "IA-002:PROP-08",
+    "IA-002:PROP-09",
+    "IA-002:PROP-10",
+    "IA-002:PROP-11",
+    "IA-003:casos"
+   ]
+  },
+  {
+   "id": "M8_equivalente",
+   "desc": "M8 · Mutante EQUIVALENTE (control de falsos positivos): procesa los objetos en orden inverso.",
+   "tipo": "equivalente",
+   "res": [
+    "0/300",
+    "0/300",
+    "0/11",
+    "n/a",
+    "0/300",
+    "0/300",
+    "0/300",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "n/a",
+    "0/23"
+   ],
+   "clasificacion": "verdadero negativo",
+   "detectores": 0,
+   "por": []
+  },
+  {
+   "id": "M9_dimension",
+   "desc": "M9 · Dimensión: la tabla tiene W columnas en vez de W + 1. Provoca IndexError al ejecutar.",
+   "tipo": "mutante",
+   "res": [
+    "ERROR",
+    "ERROR",
+    "0/11",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR",
+    "ERROR"
+   ],
+   "clasificacion": "verdadero positivo",
+   "detectores": 18,
+   "por": [
+    "H-V1-FACT",
+    "H-V3-OPT",
+    "H-V2-TABLA",
+    "H-V1-FRONTERA",
+    "H-V3-FRONTERA",
+    "H-V3-ESTRUCT",
+    "IA-002:PROP-01",
+    "IA-002:PROP-02",
+    "IA-002:PROP-03",
+    "IA-002:PROP-04",
+    "IA-002:PROP-05",
+    "IA-002:PROP-06",
+    "IA-002:PROP-07",
+    "IA-002:PROP-08",
+    "IA-002:PROP-09",
+    "IA-002:PROP-10",
+    "IA-002:PROP-11",
+    "IA-003:casos"
+   ]
+  }
+ ],
+ "afirmaciones": [
+  {
+   "id": "H-AF-MITAD",
+   "origen": "programatico",
+   "texto": "El voraz por densidad obtiene siempre al menos la mitad del óptimo (creencia común; la garantía 1/2 es del voraz MODIFICADO).",
+   "estado": "refutada",
+   "cumplen": 3000,
+   "contraejemplo": {
+    "w": [
+     1,
+     5
+    ],
+    "v": [
+     2,
+     5
+    ],
+    "W": 5
+   }
+  },
+  {
+   "id": "H-AF-IGUALES",
+   "origen": "programatico",
+   "texto": "Si todos los pesos son iguales, el voraz por densidad es óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 1766,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_pesos_unitarios",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si todos los objetos tienen peso igual a 1, el algoritmo voraz por densidad obtiene siempre la solución óptima.",
+   "estado": "no_refutada",
+   "cumplen": 244,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_pesos_iguales",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si todos los objetos tienen exactamente el mismo peso, el algoritmo voraz por densidad obtiene siempre la solución óptima.",
+   "estado": "no_refutada",
+   "cumplen": 1581,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_caben_todos",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si la suma de los pesos de todos los objetos no supera la capacidad de la mochila, el algoritmo selecciona todos los objetos y alcanza el óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 1453,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_ninguno_cabe",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si ningún objeto cabe individualmente en la mochila, la solución óptima es vacía y el algoritmo la devuelve.",
+   "estado": "no_refutada",
+   "cumplen": 466,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_llenado_exacto_prefijo",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si al ordenar los objetos por densidad decreciente existe un prefijo cuya suma de pesos es exactamente igual a la capacidad W, el algoritmo voraz es óptimo porque coincide con la solución de la relajación fraccionaria.",
+   "estado": "no_refutada",
+   "cumplen": 1014,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_pesos_divisibles_y_capacidad_multiplo",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si los pesos forman una secuencia divisible (cada peso divide al siguiente al ordenarlos de menor a mayor) y la capacidad W es múltiplo del menor peso (o se reduce a un problema equivalente en el que los objetos más densos llenan la capacidad), el algoritmo voraz es óptimo.",
+   "estado": "sin_evidencia",
+   "cumplen": 0,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_supercreciente_orden_densidad",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si siguiendo el orden de densidad decreciente el valor de cada objeto es mayor o igual que la suma de los valores de todos los objetos que vienen después de él, el algoritmo voraz obtiene la solución óptima.",
+   "estado": "no_refutada",
+   "cumplen": 1276,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:opt_concordancia_valor_y_peso_inverso",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si al ordenar por densidad decreciente los valores son no crecientes y los pesos son no decrecientes, el algoritmo voraz obtiene siempre la solución óptima.",
+   "estado": "no_refutada",
+   "cumplen": 1860,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:gar_pesos_acotados_mitad_capacidad",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si ningún objeto pesa más de la mitad de la capacidad de la mochila (y la capacidad es positiva), el algoritmo voraz garantiza al menos la mitad del valor óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 2180,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:gar_pesos_acotados_fraccion_epsilon",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si ningún objeto pesa más de un tercio de la capacidad de la mochila (y W > 0), el algoritmo voraz garantiza al menos dos tercios del valor óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 1363,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:gar_pesos_acotados_un_cuarto",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si ningún objeto pesa más de un cuarto de la capacidad de la mochila (y W > 0), el algoritmo voraz garantiza al menos tres cuartos del valor óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 1008,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:gar_primer_objeto_mayor_densidad_no_cabe_no_garantia",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si al menos un objeto tiene peso menor o igual a W y el objeto de mayor densidad tiene valor mayor o igual que la mitad del valor de cualquier otro objeto individual que quepa, se garantiza al menos un tercio del óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 4398,
+   "contraejemplo": null
+  },
+  {
+   "id": "IA-001:gar_max_valor_en_primer_objeto",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "texto": "Si el objeto más valioso entre los que caben individualmente en la mochila es también el de mayor densidad entre los que caben, el algoritmo voraz garantiza al menos la mitad del valor óptimo.",
+   "estado": "no_refutada",
+   "cumplen": 3578,
+   "contraejemplo": null
+  },
+  {
+   "id": "HUM-001:pesos_divisibles",
+   "origen": "humano (formalización de una afirmación de IA)",
+   "texto": "Lectura literal: pesos divisibles en cadena (ordenados) y W múltiplo del menor peso ⇒ el voraz por densidad es óptimo.",
+   "estado": "refutada",
+   "cumplen": 1712,
+   "contraejemplo": {
+    "w": [
+     1,
+     3
+    ],
+    "v": [
+     10,
+     22
+    ],
+    "W": 3
+   }
+  }
+ ],
+ "entorno": {
+  "git_commit": "9e26bf3",
+  "python": "3.13.18",
+  "so": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "deps_sha": "66c13748ea1b"
+ },
+ "comando": "bash run_all.sh   (o: docker compose up --build)"
+}
