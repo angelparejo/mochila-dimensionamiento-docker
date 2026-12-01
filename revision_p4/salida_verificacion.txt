@@ -1,0 +1,51 @@
+objeto que llena la mochila  ([5], [10], 5)
+    A                 (10, [0])
+    B                 (0, [])
+    C                 (10, [0])
+    corregida_gemini  (10, [0])
+ejemplo del caso 3  ([2,3], [10,15], 3)
+    A                 (15, [1])
+    B                 (10, [0])
+    C                 (15, [0, 1])
+    corregida_gemini  (15, [1])
+W booleano  ([1], [2], True)
+    A                 (2, [0])
+    B                 (0, [])
+    C                 (2, [0])
+    corregida_gemini  ValueError
+peso booleano  ([True], [2], 1)
+    A                 (2, [0])
+    B                 (0, [])
+    C                 (2, [0])
+    corregida_gemini  ValueError
+w lista, v tupla
+    A                 TypeError
+    B                 TypeError
+    C                 TypeError
+    corregida_gemini  ValueError
+w y v tuplas
+    A                 (9, [0, 1])
+    B                 (5, [1])
+    C                 (9, [0, 1])
+    corregida_gemini  ValueError
+w diccionario
+    A                 TypeError
+    B                 TypeError
+    C                 TypeError
+    corregida_gemini  ValueError
+w None
+    A                 TypeError
+    B                 TypeError
+    C                 TypeError
+    corregida_gemini  ValueError
+w entero
+    A                 TypeError
+    B                 TypeError
+    C                 TypeError
+    corregida_gemini  ValueError
+
+Instancias aleatorias válidas con resultado incorrecto (de 2000):
+    A                 0
+    B                 312
+    C                 738
+    corregida_gemini  0

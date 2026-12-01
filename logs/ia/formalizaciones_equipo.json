@@ -1,0 +1,9 @@
+{
+  "_doc": "Formalizaciones hechas por el EQUIPO de afirmaciones de IA que no traían condición ejecutable. Es una decisión humana y se declara como tal: otra lectura del enunciado podría dar otro resultado.",
+  "formalizaciones": [
+    {"id": "HUM-001:pesos_divisibles", "basada_en": "IA-001:opt_pesos_divisibles_y_capacidad_multiplo",
+     "expr": "len(w) > 0 and all(b % a == 0 for a, b in zip(sorted(w), sorted(w)[1:])) and W % min(w) == 0",
+     "fraccion": null, "autor": "el equipo completo",
+     "enunciado": "Lectura literal: pesos divisibles en cadena (ordenados) y W múltiplo del menor peso ⇒ el voraz por densidad es óptimo."}
+  ]
+}

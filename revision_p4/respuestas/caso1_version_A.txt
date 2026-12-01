@@ -1,0 +1,53 @@
+La lógica de programación dinámica y la reconstrucción de los índices están bien implementadas, pero sí tiene varios errores y casos borde en la validación de entrada:
+1. El tipo `bool` pasa como `int` en Python
+En Python, `bool` es una subclase de `int` (`isinstance(True, int)` devuelve `True`, y `True == 1`, `False == 0`).
+
+* Si alguien pasa `W = True` o `w = [True]`, la función lo aceptará en lugar de lanzar `ValueError`.
+* Solución: Comprobar explicitamente `not isinstance(x, bool)` (o usar `type(x) is not int`).
+
+2. Concatenar `w + v` asume que ambos son del mismo tipo de secuencia
+Si se pasa una lista y una tupla (p. ej., `w = [2, 3]` y `v = (4, 5)`), `w + v` lanzará un `TypeError` en lugar del `ValueError` exigido. Además, no compruebas que `w` y `v` sean listas (`isinstance(w, list)`), por lo que aceptarían tuplas, conjuntos o incluso diccionarios con claves enteras positivas (que iteran sus claves en `w + v` si son de tipo compatible, o lanzan `TypeError`).
+
+* Solución: Validar `not isinstance(w, list) or not isinstance(v, list)` al principio (o iterar por separado si quieres aceptar secuencias genéricas, aunque el enunciado pide listas).
+
+3. `TypeError` si `w` o `v` no tienen `len()`
+Si alguien pasa `w = None` o `w = 5`, `len(w)` se evalúa primero y lanza `TypeError` en lugar de `ValueError`.
+
+* Solución: Verificar `isinstance(w, list) and isinstance(v, list)` antes de llamar a `len()`.
+
+Detalle menor (optimización, no error)
+En la reconstrucción de `S`, el bucle `for i in range(n, 0, -1)` recorre los índices de mayor a menor, por lo que `S` queda ordenado estrictamente de mayor a menor. En lugar de `S.sort()` ($O(n \log n)$), basta con `S.reverse()` ($O(n)$).
+Versión corregida : def _es_entero(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+def mochila(w, v, W):
+    if (
+        not isinstance(w, list)
+        or not isinstance(v, list)
+        or len(w) != len(v)
+        or not _es_entero(W)
+        or W < 0
+        or any(not _es_entero(x) or x <= 0 for x in w)
+        or any(not _es_entero(x) or x <= 0 for x in v)
+    ):
+        raise ValueError("entrada inválida")
+
+    n = len(w)
+    dp = [[0] * (W + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        wi, vi = w[i - 1], v[i - 1]
+        for c in range(W + 1):
+            dp[i][c] = dp[i - 1][c]
+            if wi <= c and vi + dp[i - 1][c - wi] > dp[i][c]:
+                dp[i][c] = vi + dp[i - 1][c - wi]
+
+    S = []
+    c = W
+    for i in range(n, 0, -1):
+        if dp[i][c] != dp[i - 1][c]:
+            S.append(i - 1)
+            c -= w[i - 1]
+
+    S.reverse()
+    return dp[n][W], S

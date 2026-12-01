@@ -1,0 +1,32 @@
+{
+  "_doc": "Catálogo de hipótesis del EQUIPO (generador programático). Responsable: María Brito. Cada hipótesis indica qué validador la decide. 'iter' = iteración en que entra. Las hipótesis de IA se importan aparte desde logs/ia/.",
+  "base": [
+    {"id": "H-V1-FACT", "iter": 1, "tipo_chequeo": "V1", "familia": "aleatoria", "n_casos": 300,
+     "enunciado": "La solución (V, S) es factible: índices válidos, sin repetir, Σw ≤ W y V = Σv de S."},
+    {"id": "H-V3-OPT", "iter": 1, "tipo_chequeo": "V3", "familia": "aleatoria", "n_casos": 300,
+     "enunciado": "El valor V es el óptimo según dos referencias independientes (fuerza bruta y PD por valor)."},
+    {"id": "H-INV", "iter": 1, "tipo_chequeo": "ENTRADAS_INVALIDAS",
+     "enunciado": "Las entradas fuera del contrato (longitudes distintas, pesos o valores no positivos o no enteros, booleanos, W negativo o no entero) lanzan ValueError."},
+    {"id": "H-S-IDENT", "iter": 1, "tipo_chequeo": "S_IDENTICO", "familia": "aleatoria", "n_casos": 300,
+     "enunciado": "La solución S es idéntica a la de la fuerza bruta.",
+     "nota": "Detector ingenuo incluido a propósito para medir falsos positivos: el criterio acordado con la docente (11/11) compara el valor, no el subconjunto."}
+  ],
+  "afirmaciones": [
+    {"id": "H-AF-MITAD", "tipo_chequeo": "AFIRMACION", "expr": "True", "fraccion": 0.5,
+     "familia": "aleatoria+adversa_voraz", "n_casos": 3000, "origen": "programatico",
+     "enunciado": "El voraz por densidad obtiene siempre al menos la mitad del óptimo (creencia común; la garantía 1/2 es del voraz MODIFICADO)."},
+    {"id": "H-AF-IGUALES", "tipo_chequeo": "AFIRMACION", "expr": "len(set(w)) <= 1", "fraccion": null,
+     "familia": "iguales+aleatoria", "n_casos": 3000, "origen": "programatico",
+     "enunciado": "Si todos los pesos son iguales, el voraz por densidad es óptimo."}
+  ],
+  "correcciones": {
+    "H-V2-TABLA": {"tipo_chequeo": "V2", "familia": "aleatoria", "n_casos": 300,
+                   "enunciado": "La tabla dp cumple el certificado: dimensiones, fila 0 nula, recurrencia en cada celda y dp[n][W] = V."},
+    "H-V1-FRONTERA": {"tipo_chequeo": "V1", "familia": "frontera", "n_casos": 300,
+                      "enunciado": "Factibilidad en la familia frontera (objetos que caben justo)."},
+    "H-V3-FRONTERA": {"tipo_chequeo": "V3", "familia": "frontera", "n_casos": 300,
+                      "enunciado": "Optimalidad en la familia frontera (objetos que caben justo)."},
+    "H-V3-ESTRUCT": {"tipo_chequeo": "V3", "familia": "estructurada+adversa_voraz", "n_casos": 300,
+                     "enunciado": "Optimalidad en familias estructuradas (Pisinger) y adversas."}
+  }
+}

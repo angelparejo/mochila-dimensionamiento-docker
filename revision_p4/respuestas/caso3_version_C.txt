@@ -1,0 +1,20 @@
+Sí, la función tiene un error crítico en la reconstrucción de los elementos y algunos detalles sutiles en la validación de entrada.
+1. Error principal: Falta actualizar la capacidad `c` al reconstruir `S`
+En el bucle inverso que recupera los índices seleccionados: for i in range(n, 0, -1): if dp[i][c] != dp[i - 1][c]: S.append(i - 1) # <-- FALTA: c -= w[i - 1]   Como `c` nunca disminuye cuando se incluye un objeto, el algoritmo sigue comprobando `dp[i][W] != dp[i - 1][W]` con la capacidad total `W` en cada iteración. Esto provoca que seleccione objetos que ya no caben juntos y devuelva una lista `S` cuya suma de valores no coincide con `V` (y que incluso puede exceder el peso `W`).
+Ejemplo donde falla:
+Con `w = [2, 3]`, `v = [10, 15]` y `W = 3`:
+
+* `dp` calcula correctamente el valor óptimo `V = 15` (solo el índice `1`).
+* Sin restar `c -= w[i - 1]`, al retroceder con `c = 3`, ve que `dp[2][3] (15) != dp[1][3] (10)` (añade índice `1`) y luego `dp[1][3] (10) != dp[0][3] (0)` (añade índice `0`).
+* Devuelve `(15, [0, 1])`, cuando los objetos `0` y `1` pesan `5 > 3` y suman `25`.
+
+(Nota: Como recorres `i` de `n` a `1`, `S` se llena de mayor a menor; en lugar de `S.sort()` al final, puedes hacer `S.reverse()` en tiempo $O(n)$).
+2. Errores en la validación de entrada
+
+1. Booleanos (`True` / `False`) pasan `isinstance(..., int)`:
+En Python, `bool` es subclase de `int` (`isinstance(True, int)` es `True`, y `True == 1 > 0`). Si alguien pasa `W = True` o `w = [True]`, no lanzará `ValueError`. Para evitarlo, comprueba `type(x) is int` o `isinstance(x, int) and not isinstance(x, bool)`.
+2. Tipos no-lista o incompatibles en `w` y `v`:
+   * Si `w` o `v` no son listas (por ejemplo, una es una tupla y la otra una lista), `w + v` lanzará `TypeError` en lugar de `ValueError`.
+   * Si no son iterables o no tienen `len()`, también lanzará `TypeError`. Si la especificación exige estrictamente dos listas y lanzar `ValueError` ante cualquier entrada inválida, conviene verificar `not isinstance(w, list) or not isinstance(v, list)` al principio.
+
+Versión corregida:  def _es_entero(x): return isinstance(x, int) and not isinstance(x, bool) def mochila(w, v, W): if ( not isinstance(w, list) or not isinstance(v, list) or len(w) != len(v) or not _es_entero(W) or W < 0 or any(not _es_entero(x) or x <= 0 for x in w) or any(not _es_entero(x) or x <= 0 for x in v) ): raise ValueError("entrada inválida") n = len(w) dp = [[0] * (W + 1) for _ in range(n + 1)] for i in range(1, n + 1): wi, vi = w[i - 1], v[i - 1] for c in range(W + 1): dp[i][c] = dp[i - 1][c] if wi <= c and vi + dp[i - 1][c - wi] > dp[i][c]: dp[i][c] = vi + dp[i - 1][c - wi] S = [] c = W for i in range(n, 0, -1): if dp[i][c] != dp[i - 1][c]: S.append(i - 1) c -= w[i - 1] S.reverse() return dp[n][W], S

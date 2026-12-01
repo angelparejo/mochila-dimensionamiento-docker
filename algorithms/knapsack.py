@@ -4,6 +4,8 @@ from fractions import Fraction
 
 
 def _validar(w, v, W):
+    if not isinstance(w, list) or not isinstance(v, list):
+        raise ValueError("w y v deben ser listas")
     if len(w) != len(v):
         raise ValueError("w y v deben tener la misma longitud")
     if isinstance(W, bool) or not isinstance(W, int) or W < 0:

@@ -1,0 +1,36 @@
+--- a/algorithms/knapsack.py	2026-11-30 19:37:34.077910856 -0400
++++ b/algorithms/knapsack.py	2026-11-30 20:01:25.777432387 -0400
+@@ -4,6 +4,8 @@
+ 
+ 
+ def _validar(w, v, W):
++    if not isinstance(w, list) or not isinstance(v, list):
++        raise ValueError("w y v deben ser listas")
+     if len(w) != len(v):
+         raise ValueError("w y v deben tener la misma longitud")
+     if isinstance(W, bool) or not isinstance(W, int) or W < 0:
+--- a/agent/run_hyp.py	2026-11-30 19:43:34.437308530 -0400
++++ b/agent/run_hyp.py	2026-11-30 20:00:43.595500278 -0400
+@@ -19,7 +19,8 @@
+ from algorithms.referencias import fuerza_bruta  # noqa: E402
+ 
+ INVALIDAS = [([1, 2], [3], 5), ([0, 2], [3, 4], 5), ([1, 2], [3, -4], 5), ([1, 2], [3, 4], -1),
+-             ([1.5, 2], [3, 4], 5), ([1, 2], [3, 4], 5.0), ([True, 2], [3, 4], 5), ([1, 2], [3, 4], "5")]
++             ([1.5, 2], [3, 4], 5), ([1, 2], [3, 4], 5.0), ([True, 2], [3, 4], 5), ([1, 2], [3, 4], "5"),
++             ((1, 2), (3, 4), 5), ([1, 2], (3, 4), 5), (None, [3], 5)]
+ _B = {"len": len, "all": all, "any": any, "range": range, "sum": sum, "min": min, "max": max,
+       "isinstance": isinstance, "int": int, "sorted": sorted, "zip": zip, "set": set}
+ 
+--- a/tests/test_entrada_no_lista.py	1969-12-31 20:00:00.000000000 -0400
++++ b/tests/test_entrada_no_lista.py	2026-11-30 20:01:25.781244919 -0400
+@@ -0,0 +1,10 @@
++import pytest
++
++from algorithms.knapsack import ALGORITMOS
++
++
++@pytest.mark.parametrize("w, v, W", [((1, 2), (3, 4), 5), ([1, 2], (3, 4), 5), (None, [3], 5), (5, [3], 5)])
++@pytest.mark.parametrize("nombre", sorted(ALGORITMOS))
++def test_entrada_no_lista_lanza_valueerror(nombre, w, v, W):
++    with pytest.raises(ValueError):
++        ALGORITMOS[nombre](w, v, W)

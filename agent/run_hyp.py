@@ -19,7 +19,8 @@ from validators import v1_factibilidad as V1, v2_tabla as V2, v3_optimalidad as 
 from algorithms.referencias import fuerza_bruta  # noqa: E402
 
 INVALIDAS = [([1, 2], [3], 5), ([0, 2], [3, 4], 5), ([1, 2], [3, -4], 5), ([1, 2], [3, 4], -1),
-             ([1.5, 2], [3, 4], 5), ([1, 2], [3, 4], 5.0), ([True, 2], [3, 4], 5), ([1, 2], [3, 4], "5")]
+             ([1.5, 2], [3, 4], 5), ([1, 2], [3, 4], 5.0), ([True, 2], [3, 4], 5), ([1, 2], [3, 4], "5"),
+             ((1, 2), (3, 4), 5), ([1, 2], (3, 4), 5), (None, [3], 5)]
 _B = {"len": len, "all": all, "any": any, "range": range, "sum": sum, "min": min, "max": max,
       "isinstance": isinstance, "int": int, "sorted": sorted, "zip": zip, "set": set}
 
