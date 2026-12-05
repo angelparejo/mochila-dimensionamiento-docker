@@ -1,7 +1,7 @@
 {
  "origen": "agente",
- "run_id": "r20261130-203140",
- "fecha": "2026-11-30 20:31",
+ "run_id": "r20261204-204128",
+ "fecha": "2026-12-04 20:42",
  "iteraciones": 2,
  "parada": "(a) todos los mutantes detectados por ≥2 hipótesis independientes y 0 falsos positivos",
  "semilla": 202611,
@@ -43,62 +43,62 @@
   },
   {
    "id": "IA-002:PROP-01",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "La tabla dp debe tener exactamente n + 1 filas y cada fila debe tener exactamente W + 1 columnas."
   },
   {
    "id": "IA-002:PROP-02",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "La primera fila (con 0 objetos disponibles) y la primera columna (con capacidad 0) deben ser iguales a cero en todas sus celdas."
   },
   {
    "id": "IA-002:PROP-03",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Todos los valores almacenados en la tabla deben ser enteros no negativos."
   },
   {
    "id": "IA-002:PROP-04",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Monotonía respecto a la capacidad: para un mismo número de objetos i, aumentar la capacidad disponible nunca puede disminuir el valor óptimo obtenido."
   },
   {
    "id": "IA-002:PROP-05",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Monotonía respecto a los objetos: para una misma capacidad c, disponer de un objeto adicional nunca puede empeorar el valor óptimo alcanzado con los objetos anteriores."
   },
   {
    "id": "IA-002:PROP-06",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Acotamiento por el valor del objeto: cuando el objeto i - 1 cabe en la capacidad c, la ganancia respecto a no incluirlo no puede superar su propio valor v[i - 1], y el nuevo óptimo debe ser al menos v[i - 1]."
   },
   {
    "id": "IA-002:PROP-07",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Relación exacta de transición de Bellman: para cada objeto i - 1 y capacidad c, si el objeto no cabe su valor es dp[i - 1][c]; si cabe, es el máximo entre excluirlo e incluirlo sumando v[i - 1] al óptimo de dp[i - 1][c - w[i - 1]]."
   },
   {
    "id": "IA-002:PROP-08",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Cota superior trivial: ningún estado en la tabla puede superar la suma total de los valores de los primeros i objetos disponibles."
   },
   {
    "id": "IA-002:PROP-09",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Saturación por peso total: cuando la capacidad c es mayor o igual que la suma de los pesos de los primeros i objetos, el óptimo debe ser exactamente la suma de todos sus valores."
   },
   {
    "id": "IA-002:PROP-10",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Capacidad insuficiente mínima: si la capacidad c es estrictamente menor que el peso mínimo entre los primeros i objetos, el valor óptimo en esa celda debe ser 0."
   },
   {
    "id": "IA-002:PROP-11",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "Estabilidad ante capacidades intermedias sin mejoras: si para una fila i se cumple dp[i][c] == dp[i][c - 1], significa que la unidad extra de capacidad en c no permitió incorporar ningún subconjunto más valioso de los primeros i objetos."
   },
   {
    "id": "IA-003:casos",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "enunciado": "23 casos límite e inválidos propuestos por la IA (se compara V, no S)"
   }
  ],
@@ -552,7 +552,7 @@
   },
   {
    "id": "IA-001:opt_pesos_unitarios",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si todos los objetos tienen peso igual a 1, el algoritmo voraz por densidad obtiene siempre la solución óptima.",
    "estado": "no_refutada",
    "cumplen": 244,
@@ -560,7 +560,7 @@
   },
   {
    "id": "IA-001:opt_pesos_iguales",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si todos los objetos tienen exactamente el mismo peso, el algoritmo voraz por densidad obtiene siempre la solución óptima.",
    "estado": "no_refutada",
    "cumplen": 1581,
@@ -568,7 +568,7 @@
   },
   {
    "id": "IA-001:opt_caben_todos",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si la suma de los pesos de todos los objetos no supera la capacidad de la mochila, el algoritmo selecciona todos los objetos y alcanza el óptimo.",
    "estado": "no_refutada",
    "cumplen": 1453,
@@ -576,7 +576,7 @@
   },
   {
    "id": "IA-001:opt_ninguno_cabe",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si ningún objeto cabe individualmente en la mochila, la solución óptima es vacía y el algoritmo la devuelve.",
    "estado": "no_refutada",
    "cumplen": 466,
@@ -584,7 +584,7 @@
   },
   {
    "id": "IA-001:opt_llenado_exacto_prefijo",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si al ordenar los objetos por densidad decreciente existe un prefijo cuya suma de pesos es exactamente igual a la capacidad W, el algoritmo voraz es óptimo porque coincide con la solución de la relajación fraccionaria.",
    "estado": "no_refutada",
    "cumplen": 1014,
@@ -592,7 +592,7 @@
   },
   {
    "id": "IA-001:opt_pesos_divisibles_y_capacidad_multiplo",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si los pesos forman una secuencia divisible (cada peso divide al siguiente al ordenarlos de menor a mayor) y la capacidad W es múltiplo del menor peso (o se reduce a un problema equivalente en el que los objetos más densos llenan la capacidad), el algoritmo voraz es óptimo.",
    "estado": "sin_evidencia",
    "cumplen": 0,
@@ -600,7 +600,7 @@
   },
   {
    "id": "IA-001:opt_supercreciente_orden_densidad",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si siguiendo el orden de densidad decreciente el valor de cada objeto es mayor o igual que la suma de los valores de todos los objetos que vienen después de él, el algoritmo voraz obtiene la solución óptima.",
    "estado": "no_refutada",
    "cumplen": 1276,
@@ -608,7 +608,7 @@
   },
   {
    "id": "IA-001:opt_concordancia_valor_y_peso_inverso",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si al ordenar por densidad decreciente los valores son no crecientes y los pesos son no decrecientes, el algoritmo voraz obtiene siempre la solución óptima.",
    "estado": "no_refutada",
    "cumplen": 1860,
@@ -616,7 +616,7 @@
   },
   {
    "id": "IA-001:gar_pesos_acotados_mitad_capacidad",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si ningún objeto pesa más de la mitad de la capacidad de la mochila (y la capacidad es positiva), el algoritmo voraz garantiza al menos la mitad del valor óptimo.",
    "estado": "no_refutada",
    "cumplen": 2180,
@@ -624,7 +624,7 @@
   },
   {
    "id": "IA-001:gar_pesos_acotados_fraccion_epsilon",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si ningún objeto pesa más de un tercio de la capacidad de la mochila (y W > 0), el algoritmo voraz garantiza al menos dos tercios del valor óptimo.",
    "estado": "no_refutada",
    "cumplen": 1363,
@@ -632,7 +632,7 @@
   },
   {
    "id": "IA-001:gar_pesos_acotados_un_cuarto",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si ningún objeto pesa más de un cuarto de la capacidad de la mochila (y W > 0), el algoritmo voraz garantiza al menos tres cuartos del valor óptimo.",
    "estado": "no_refutada",
    "cumplen": 1008,
@@ -640,7 +640,7 @@
   },
   {
    "id": "IA-001:gar_primer_objeto_mayor_densidad_no_cabe_no_garantia",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si al menos un objeto tiene peso menor o igual a W y el objeto de mayor densidad tiene valor mayor o igual que la mitad del valor de cualquier otro objeto individual que quepa, se garantiza al menos un tercio del óptimo.",
    "estado": "no_refutada",
    "cumplen": 4398,
@@ -648,7 +648,7 @@
   },
   {
    "id": "IA-001:gar_max_valor_en_primer_objeto",
-   "origen": "ia:Gemini 4 Hydrogen (Everyday help), seleccionado manualmente [CONFIRMAR]",
+   "origen": "ia:Gemini 4 Hydrogen (Everyday help)",
    "texto": "Si el objeto más valioso entre los que caben individualmente en la mochila es también el de mayor densidad entre los que caben, el algoritmo voraz garantiza al menos la mitad del valor óptimo.",
    "estado": "no_refutada",
    "cumplen": 3578,
@@ -674,9 +674,9 @@
   }
  ],
  "entorno": {
-  "git_commit": "9e26bf3",
-  "python": "3.13.18",
-  "so": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "git_commit": "eb36559",
+  "python": "3.12.3",
+  "so": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
   "deps_sha": "66c13748ea1b"
  },
  "comando": "bash run_all.sh   (o: docker compose up --build)"
