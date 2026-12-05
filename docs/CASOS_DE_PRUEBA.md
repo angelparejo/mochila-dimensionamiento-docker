@@ -2,16 +2,16 @@
 
 Tres niveles: pruebas automáticas (las corre `pytest`), pruebas de aceptación del sistema (las ejecuta una persona y anota el resultado) y pruebas de despliegue.
 
-## 1. Pruebas automáticas (304)
+## 1. Pruebas automáticas (307)
 
 | Archivo | Cantidad | Qué prueba |
 |---|---|---|
-| `tests/test_knapsack.py` | 249 | Algoritmos: casos unitarios U1–U11 (sin objetos, W = 0, ningún objeto cabe, objeto igual a W, casos de libros), propiedades P1–P3 con Hypothesis, PD = fuerza bruta (D1) |
+| `tests/test_knapsack.py` | 252 | Algoritmos: casos unitarios U1–U12 (sin objetos, W = 0, ningún objeto cabe, objeto igual a W, casos de libros, familia adversa de E1), propiedades P1–P3 con Hypothesis, PD = fuerza bruta (D1) |
 | `tests/test_validators.py` | 29 | V1–V4: casos positivos y **al menos 4 negativos por validador** (V1: 6, V2: 5, V3: 4, V4: 5), más los casos *sin evidencia* |
 | `tests/test_agente.py` | 10 | Cada mutante es detectado; el equivalente M8 nunca se rechaza; el ejecutor distingue un error de ejecución y no hereda variables secretas |
 | `tests/test_entrada_no_lista.py` | 16 | Hallazgo del Prompt 4: tuplas, `None` o un entero lanzan `ValueError` en los 4 algoritmos |
 
-Comando: `python -m pytest -q`. Resultado esperado: `304 passed`.
+Comando: `python -m pytest -q`. Resultado esperado: `307 passed`. Matriz de cobertura por tipo de caso: `COBERTURA.md`.
 
 Todos los casos de las secciones 2 y 3 que no requieren Docker se ejecutaron el 30/11/2026 con el resultado esperado.
 
@@ -21,7 +21,7 @@ Formato para la bitácora: **resultado obtenido** y **pasa / no pasa**.
 
 | ID | Caso | Cómo ejecutarlo | Resultado esperado |
 |---|---|---|---|
-| CA-01 | Comando único | `bash run_all.sh` | 304 pruebas, parada (a), `Listo.` |
+| CA-01 | Comando único | `bash run_all.sh` | 307 pruebas, parada (a), `Listo.` |
 | CA-02 | Auditar la PD correcta | `python -m agent auditar --codigo algorithms/knapsack.py` | Veredicto **interfaz inválida** (el archivo no expone `mochila`), no "incorrecto" |
 | CA-03 | Auditar un mutante con error de frontera | `python -m agent auditar --codigo mutants/M2_condicion.py` | **Código incorrecto**, con detectores y contraejemplo |
 | CA-04 | Error que el diferencial no ve | `python -m agent auditar --codigo mutants/M4_reconstruccion.py` | **Código incorrecto**, detectado por V1 (S excede W o no suma V) |

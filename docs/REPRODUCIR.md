@@ -6,7 +6,7 @@ Hay tres modos de ejecución:
 |---|---|---|---|
 | `rapido` | Comprobar que todo funciona | 3 | 20 s |
 | `piloto` | Reproducir la medición de la Parte 1 | 10 | 2 min |
-| `parte2` | Experimento de la Parte 2 (H1–H4) | 30 | 20–25 min |
+| `parte2` | Experimento de la Parte 2 (H1–H4) | 30 | ≈ 55 min (tres familias; medido el 04/12/2026 en un i5-8265U) |
 
 \* Medido en una máquina virtual con 2 vCPU. En una computadora de escritorio suele ser más rápido.
 

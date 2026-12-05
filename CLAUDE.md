@@ -14,7 +14,7 @@ Integrantes: Aaron Urbina, Abraham Salazar, Angel Parejo (coordinación), Anthon
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 bash run_all.sh              # comando único: pruebas, ciclo del agente, medición rápida
-python -m pytest -q          # 304 pruebas
+python -m pytest -q          # 307 pruebas
 python -m agent auditar --codigo ruta.py
 bash ver_panel.sh            # panel en http://localhost:8080 sin Docker
 docker compose up --build    # entorno aislado + panel en http://localhost:8080

@@ -65,7 +65,7 @@ pip install -r requirements.txt
 bash run_all.sh
 ```
 
-Debes ver al final: `304 passed`, `Parada: (a) …0 falsos positivos` y `Listo.`
+Debes ver al final: `307 passed`, `Parada: (a) …0 falsos positivos` y `Listo.`
 
 Abrir el panel en el navegador de Windows:
 
