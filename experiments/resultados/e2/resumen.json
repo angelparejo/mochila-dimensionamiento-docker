@@ -1,0 +1,628 @@
+{
+ "semillas": [
+  "202611",
+  "202611-e2-1",
+  "202611-e2-2",
+  "202611-e2-3",
+  "202611-e2-4",
+  "202611-e2-5",
+  "202611-e2-6",
+  "202611-e2-7",
+  "202611-e2-8",
+  "202611-e2-9"
+ ],
+ "n": 300,
+ "hipotesis": [
+  "H-V1-FACT",
+  "H-V1-FRONTERA",
+  "H-V2-TABLA",
+  "H-V3-ESTRUCT",
+  "H-V3-FRONTERA",
+  "H-V3-OPT"
+ ],
+ "mutantes": [
+  "M1_frontera",
+  "M2_condicion",
+  "M3_misma_fila",
+  "M4_reconstruccion",
+  "M5_orden_bucle",
+  "M6_fila_inicial",
+  "M7_indice_negativo",
+  "M9_dimension"
+ ],
+ "controles": [
+  "correcta_pd",
+  "correcta_una_fila",
+  "M8_equivalente"
+ ],
+ "curva": [
+  {
+   "k": 1,
+   "min_1": 0.625,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 0.625,
+   "mediana_2": 0.875,
+   "max_2": 1.0
+  },
+  {
+   "k": 2,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 0.875,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 3,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 0.875,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 5,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 10,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 20,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 50,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 100,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 200,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  },
+  {
+   "k": 300,
+   "min_1": 1.0,
+   "mediana_1": 1.0,
+   "max_1": 1.0,
+   "min_2": 1.0,
+   "mediana_2": 1.0,
+   "max_2": 1.0
+  }
+ ],
+ "por_mutante": [
+  {
+   "objetivo": "M1_frontera",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 1,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 1
+  },
+  {
+   "objetivo": "M2_condicion",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 1,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 2
+  },
+  {
+   "objetivo": "M3_misma_fila",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 2,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 2
+  },
+  {
+   "objetivo": "M4_reconstruccion",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 2,
+   "detectado_2": "10/10",
+   "mediana_2": 2.0,
+   "min_2": 1,
+   "max_2": 5
+  },
+  {
+   "objetivo": "M5_orden_bucle",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 2,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 2
+  },
+  {
+   "objetivo": "M6_fila_inicial",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 1,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 1
+  },
+  {
+   "objetivo": "M7_indice_negativo",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 1,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 1
+  },
+  {
+   "objetivo": "M9_dimension",
+   "detectado_1": "10/10",
+   "mediana_1": 1.0,
+   "min_1": 1,
+   "max_1": 1,
+   "detectado_2": "10/10",
+   "mediana_2": 1.0,
+   "min_2": 1,
+   "max_2": 1
+  }
+ ],
+ "por_par": [
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M1_frontera",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M2_condicion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7183333333333333
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "10/10",
+   "mediana": 1.5,
+   "min": 1,
+   "max": 3,
+   "tasa_rechazo": 0.43333333333333335
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 1.5,
+   "min": 1,
+   "max": 3,
+   "tasa_rechazo": 0.5333333333333333
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7083333333333333
+  },
+  {
+   "hipotesis": "H-V1-FACT",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M1_frontera",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M2_condicion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 2.0,
+   "min": 1,
+   "max": 5,
+   "tasa_rechazo": 0.5666666666666667
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "10/10",
+   "mediana": 2.0,
+   "min": 1,
+   "max": 5,
+   "tasa_rechazo": 0.505
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.56
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.84
+  },
+  {
+   "hipotesis": "H-V1-FRONTERA",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M1_frontera",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 0.8316666666666667
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M2_condicion",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 0.8316666666666667
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7466666666666666
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7366666666666667
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 0.9066666666666667
+  },
+  {
+   "hipotesis": "H-V2-TABLA",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M1_frontera",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.9216666666666666
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M2_condicion",
+   "detecta": "10/10",
+   "mediana": 2.5,
+   "min": 1,
+   "max": 5,
+   "tasa_rechazo": 0.5283333333333333
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7033333333333334
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M5_orden_bucle",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7033333333333334
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 2.0,
+   "min": 1,
+   "max": 8,
+   "tasa_rechazo": 0.30833333333333335
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 0.9766666666666667
+  },
+  {
+   "hipotesis": "H-V3-ESTRUCT",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M1_frontera",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M2_condicion",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.6233333333333333
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 2.0,
+   "min": 1,
+   "max": 5,
+   "tasa_rechazo": 0.5633333333333334
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M5_orden_bucle",
+   "detecta": "10/10",
+   "mediana": 2.0,
+   "min": 1,
+   "max": 5,
+   "tasa_rechazo": 0.5633333333333334
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 4.0,
+   "min": 1,
+   "max": 24,
+   "tasa_rechazo": 0.20166666666666666
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.84
+  },
+  {
+   "hipotesis": "H-V3-FRONTERA",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M1_frontera",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 0.8316666666666667
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M2_condicion",
+   "detecta": "10/10",
+   "mediana": 1.5,
+   "min": 1,
+   "max": 14,
+   "tasa_rechazo": 0.2
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M3_misma_fila",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7183333333333333
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M4_reconstruccion",
+   "detecta": "0/10",
+   "mediana": null,
+   "min": null,
+   "max": null,
+   "tasa_rechazo": 0.0
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M5_orden_bucle",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7183333333333333
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M6_fila_inicial",
+   "detecta": "10/10",
+   "mediana": 2.5,
+   "min": 1,
+   "max": 6,
+   "tasa_rechazo": 0.35833333333333334
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M7_indice_negativo",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 2,
+   "tasa_rechazo": 0.7083333333333333
+  },
+  {
+   "hipotesis": "H-V3-OPT",
+   "objetivo": "M9_dimension",
+   "detecta": "10/10",
+   "mediana": 1.0,
+   "min": 1,
+   "max": 1,
+   "tasa_rechazo": 1.0
+  }
+ ],
+ "falsos_positivos": []
+}
