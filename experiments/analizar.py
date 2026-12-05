@@ -8,6 +8,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from algorithms.generador import TIPOS
+
 RAIZ = Path(__file__).parent / "resultados"
 
 _T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365,
@@ -136,7 +138,7 @@ def hipotesis(filas, resumen, memoria):
                    "veredicto": "tiempo dentro de ±20 %" if ok else "tiempo fuera de ±20 % en algún punto"}
 
     pendientes = {}
-    for tipo in ("no_correlacionada", "correlacionada"):
+    for tipo in TIPOS:
         filas_A = sorted((r for r in resumen if r["serie"] == "A" and r["tipo"] == tipo), key=lambda r: r["n"])
         if len(filas_A) >= 2:
             pendientes[tipo] = {alg: pendiente_loglog([r["n"] for r in filas_A], [r[alg + "_ms"] for r in filas_A])

@@ -21,7 +21,7 @@ PARTE2 = {
     "serie_A": [(15, 75), (100, 500), (500, 2500), (1000, 5000)],
     "serie_B": [(200, W) for W in range(500, 4001, 500)],
     "serie_C": [(10, 50), (14, 70), (18, 90)],
-    "tipos": ["no_correlacionada", "correlacionada"],
+    "tipos": ["no_correlacionada", "correlacionada", "adversa_voraz"],
     "memoria": True,
 }
 

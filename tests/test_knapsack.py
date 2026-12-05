@@ -169,3 +169,11 @@ def test_d1_pd_igual_fuerza_bruta(w, v, W):
     assert V_pd == fuerza_bruta(w, v, W)[0]
     assert sum(w[i] for i in S_pd) <= W
     assert sum(v[i] for i in S_pd) == V_pd
+
+
+@pytest.mark.parametrize("n,W", [(15, 75), (100, 500), (200, 1000)])
+def test_u12_familia_adversa_engana_al_voraz_por_densidad(n, W):
+    from algorithms.generador import instancias_punto
+    for w, v in instancias_punto(SEED, "A", "adversa_voraz", n, W, 5):
+        assert len(w) == len(v) == n
+        assert voraz_densidad(w, v, W)[0] < mochila_pd(w, v, W)[0] / 2
