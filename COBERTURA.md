@@ -78,8 +78,6 @@ Matriz completa: `experiments/resultados/deteccion/matriz_iter2.md` (300 instanc
 
 ## Límites de la cobertura
 
-> **Borrador para revisión del equipo.**
-
 - V3 no puede afirmar optimalidad con n > 20 y Σv > 200 000 a la vez: ahí devuelve *sin evidencia*.
 - Los mutantes se sembraron en el núcleo (PD). Los voraces se estudian por comparación, sin mutantes propios.
 - Las propiedades P1–P3 usan instancias pequeñas (n ≤ 12). Para tamaños grandes, la evidencia es el experimento E1, no una prueba de corrección.
