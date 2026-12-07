@@ -68,7 +68,7 @@ Cada validador tiene pruebas positivas y al menos cuatro negativas (`tests/test_
 | **Gemini (Google)**, aplicación, modelo **Gemini 4 Hydrogen (Everyday help)** seleccionado manualmente (no "Auto", porque Auto no permite saber qué modelo respondió) | Proponer hipótesis y casos de prueba para el agente | "IA grabada": prompts fijos (`logs/ia/prompts_v1.md`) en chats nuevos; respuestas copiadas sin editar en `logs/ia/IA-00X.json` con huella SHA-256; el agente las convierte en hipótesis y las verifica |
 | **Claude (Anthropic)**, mediante Claude Code | Apoyo para estructurar y programar el prototipo | El código se ejecuta aislado y lo revisa el equipo antes de integrarlo; las pruebas (`python -m pytest -q`) y `bash run_all.sh` deben pasar con 0 falsos positivos |
 
-- **Nivel de disponibilidad (A–D):** por confirmar con la docente.
+- **Nivel de disponibilidad (A–D):** C (decisión del equipo, 07/12/2026).
 
 ## Entorno aislado
 

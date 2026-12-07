@@ -33,6 +33,7 @@ El registro completo del Producto 1 está en [`avance_2026-12-01.md`](avance_202
 | 9 | 04/12 | Diseño de la familia adversa de E1: objeto (1, 2), objeto (W, W) y relleno con v = w // 4 | Es la misma trampa que `adversa_voraz` del agente (`agent/instancias.py`), escalada a n y W. Cada familia tiene su propia semilla por punto, así que las instancias de las otras familias no cambian | [EQUIPO: confirmar] |
 | 10 | 04/12 | E2 con 10 semillas: la del agente (`202611`) y nueve derivadas (`202611-e2-1` … `202611-e2-9`) | Mediana y dispersión en vez de una sola corrida; la semilla base no cambia | [EQUIPO: confirmar] |
 | 11 | 04/12 | E2 usa solo las 6 hipótesis validadas que trabajan con instancias generadas | H-INV usa 11 entradas fijas y no depende del número de ejemplos | [EQUIPO: confirmar] |
+| 12 | 07/12 | Declarar el nivel de disponibilidad de IA como C | Requisito 8 de la guía; se mantiene el semáforo ámbar para cada uso | Angel Parejo |
 
 ## 4. Experimentos
 
@@ -109,7 +110,7 @@ El registro completo del Producto 1 está en [`avance_2026-12-01.md`](avance_202
 
 ## 8. Uso de IA
 
-- **Nivel de disponibilidad (A–D):** [PENDIENTE: respuesta de la docente].
+- **Nivel de disponibilidad (A–D):** C (decisión del equipo, 07/12/2026; ver decisión 12).
 - **Semáforo de cada uso:**
 
 | Fecha | Herramienta | Uso | Semáforo | Revisión humana |

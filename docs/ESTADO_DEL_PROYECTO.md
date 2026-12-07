@@ -22,7 +22,7 @@
 | E2: detección según número de ejemplos | Falta programar (pequeño) |
 | Matriz final y `COBERTURA.md` | Falta escribir |
 | Informe ≤ 12 páginas, video, `v1.0-final` | Falta escribir y grabar |
-| Nivel de IA (A–D) | Falta preguntarle a la docente |
+| Nivel de IA (A–D) | C, declarado por el equipo el 07/12/2026 |
 
 ## ¿Nosotros debemos hacer los análisis de las salidas?
 
