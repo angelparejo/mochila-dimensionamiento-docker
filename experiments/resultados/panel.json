@@ -1,7 +1,7 @@
 {
  "origen": "agente",
- "run_id": "r20261204-204128",
- "fecha": "2026-12-04 20:42",
+ "run_id": "r20261207-172455",
+ "fecha": "2026-12-07 17:25",
  "iteraciones": 2,
  "parada": "(a) todos los mutantes detectados por ≥2 hipótesis independientes y 0 falsos positivos",
  "semilla": 202611,
@@ -674,7 +674,7 @@
   }
  ],
  "entorno": {
-  "git_commit": "eb36559",
+  "git_commit": "d6ef4f9",
   "python": "3.12.3",
   "so": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
   "deps_sha": "66c13748ea1b"
